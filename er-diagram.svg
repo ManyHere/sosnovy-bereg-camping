@@ -1,0 +1,343 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="1040" viewBox="0 0 1460 1040" fill="none">
+  <rect width="1460" height="1040" fill="#FFFFFF"/>
+  <rect x="14" y="14" width="1432" height="1012" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+  <polygon points="14,14 340,14 340,36 326,46 14,46" fill="#F5F5F5" stroke="#222222" stroke-width="1.2"/>
+  <text x="26" y="34" fill="#111111" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">erd</text>
+  <text x="58" y="34" fill="#111111" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">ER-диаграмма БД кемпинга «Сосновый берег»</text>
+  <polyline points="306,269 370,269 370,363 520,363" fill="none" stroke="#4D6A57" stroke-width="1.3"/>
+  <line x1="298" y1="263" x2="298" y2="275" stroke="#2D5A3D" stroke-width="1.5"/>
+  <line x1="293" y1="263" x2="293" y2="275" stroke="#2D5A3D" stroke-width="1.5"/>
+  <line x1="520" y1="363" x2="531" y2="357" stroke="#2D5A3D" stroke-width="1.4"/>
+  <line x1="520" y1="363" x2="531" y2="369" stroke="#2D5A3D" stroke-width="1.4"/>
+  <circle cx="536" cy="363" r="3.5" fill="#FFFFFF" stroke="#2D5A3D" stroke-width="1.4"/>
+  <polyline points="306,474 395,474 395,381 520,381" fill="none" stroke="#4D6A57" stroke-width="1.3"/>
+  <line x1="298" y1="468" x2="298" y2="480" stroke="#2D5A3D" stroke-width="1.5"/>
+  <line x1="293" y1="468" x2="293" y2="480" stroke="#2D5A3D" stroke-width="1.5"/>
+  <line x1="520" y1="381" x2="531" y2="375" stroke="#2D5A3D" stroke-width="1.4"/>
+  <line x1="520" y1="381" x2="531" y2="387" stroke="#2D5A3D" stroke-width="1.4"/>
+  <circle cx="536" cy="381" r="3.5" fill="#FFFFFF" stroke="#2D5A3D" stroke-width="1.4"/>
+  <polyline points="306,634 420,634 420,622 520,622" fill="none" stroke="#4D6A57" stroke-width="1.3"/>
+  <line x1="298" y1="628" x2="298" y2="640" stroke="#2D5A3D" stroke-width="1.5"/>
+  <line x1="293" y1="628" x2="293" y2="640" stroke="#2D5A3D" stroke-width="1.5"/>
+  <line x1="520" y1="622" x2="531" y2="616" stroke="#2D5A3D" stroke-width="1.4"/>
+  <line x1="520" y1="622" x2="531" y2="628" stroke="#2D5A3D" stroke-width="1.4"/>
+  <circle cx="536" cy="622" r="3.5" fill="#FFFFFF" stroke="#2D5A3D" stroke-width="1.4"/>
+  <polyline points="306,79 445,79 445,752 520,752" fill="none" stroke="#4D6A57" stroke-width="1.3"/>
+  <line x1="298" y1="73" x2="298" y2="85" stroke="#2D5A3D" stroke-width="1.5"/>
+  <line x1="293" y1="73" x2="293" y2="85" stroke="#2D5A3D" stroke-width="1.5"/>
+  <line x1="520" y1="752" x2="531" y2="746" stroke="#2D5A3D" stroke-width="1.4"/>
+  <line x1="520" y1="752" x2="531" y2="758" stroke="#2D5A3D" stroke-width="1.4"/>
+  <circle cx="536" cy="752" r="3.5" fill="#FFFFFF" stroke="#2D5A3D" stroke-width="1.4"/>
+  <polyline points="306,754 470,754 470,980 960,980 960,617 1120,617" fill="none" stroke="#4D6A57" stroke-width="1.3"/>
+  <line x1="298" y1="748" x2="298" y2="760" stroke="#2D5A3D" stroke-width="1.5"/>
+  <line x1="293" y1="748" x2="293" y2="760" stroke="#2D5A3D" stroke-width="1.5"/>
+  <line x1="1120" y1="617" x2="1131" y2="611" stroke="#2D5A3D" stroke-width="1.4"/>
+  <line x1="1120" y1="617" x2="1131" y2="623" stroke="#2D5A3D" stroke-width="1.4"/>
+  <circle cx="1136" cy="617" r="3.5" fill="#FFFFFF" stroke="#2D5A3D" stroke-width="1.4"/>
+  <polyline points="306,929 495,929 495,1002 990,1002 990,827 1120,827" fill="none" stroke="#4D6A57" stroke-width="1.3"/>
+  <line x1="298" y1="923" x2="298" y2="935" stroke="#2D5A3D" stroke-width="1.5"/>
+  <line x1="293" y1="923" x2="293" y2="935" stroke="#2D5A3D" stroke-width="1.5"/>
+  <line x1="1120" y1="827" x2="1131" y2="821" stroke="#2D5A3D" stroke-width="1.4"/>
+  <line x1="1120" y1="827" x2="1131" y2="833" stroke="#2D5A3D" stroke-width="1.4"/>
+  <circle cx="1136" cy="827" r="3.5" fill="#FFFFFF" stroke="#2D5A3D" stroke-width="1.4"/>
+  <polyline points="810,734 900,734 900,97 1120,97" fill="none" stroke="#4D6A57" stroke-width="1.3"/>
+  <line x1="802" y1="728" x2="802" y2="740" stroke="#2D5A3D" stroke-width="1.5"/>
+  <line x1="797" y1="728" x2="797" y2="740" stroke="#2D5A3D" stroke-width="1.5"/>
+  <line x1="1127" y1="91" x2="1127" y2="103" stroke="#2D5A3D" stroke-width="1.4"/>
+  <circle cx="1135" cy="97" r="3.5" fill="#FFFFFF" stroke="#2D5A3D" stroke-width="1.4"/>
+  <polyline points="810,734 930,734 930,322 1120,322" fill="none" stroke="#4D6A57" stroke-width="1.3"/>
+  <line x1="802" y1="728" x2="802" y2="740" stroke="#2D5A3D" stroke-width="1.5"/>
+  <line x1="797" y1="728" x2="797" y2="740" stroke="#2D5A3D" stroke-width="1.5"/>
+  <line x1="1120" y1="322" x2="1131" y2="316" stroke="#2D5A3D" stroke-width="1.4"/>
+  <line x1="1120" y1="322" x2="1131" y2="328" stroke="#2D5A3D" stroke-width="1.4"/>
+  <circle cx="1136" cy="322" r="3.5" fill="#FFFFFF" stroke="#2D5A3D" stroke-width="1.4"/>
+  <polyline points="810,734 960,734 960,599 1120,599" fill="none" stroke="#4D6A57" stroke-width="1.3"/>
+  <line x1="802" y1="728" x2="802" y2="740" stroke="#2D5A3D" stroke-width="1.5"/>
+  <line x1="797" y1="728" x2="797" y2="740" stroke="#2D5A3D" stroke-width="1.5"/>
+  <line x1="1120" y1="599" x2="1131" y2="593" stroke="#2D5A3D" stroke-width="1.4"/>
+  <line x1="1120" y1="599" x2="1131" y2="605" stroke="#2D5A3D" stroke-width="1.4"/>
+  <circle cx="1136" cy="599" r="3.5" fill="#FFFFFF" stroke="#2D5A3D" stroke-width="1.4"/>
+  <polyline points="810,734 990,734 990,809 1120,809" fill="none" stroke="#4D6A57" stroke-width="1.3"/>
+  <line x1="802" y1="728" x2="802" y2="740" stroke="#2D5A3D" stroke-width="1.5"/>
+  <line x1="797" y1="728" x2="797" y2="740" stroke="#2D5A3D" stroke-width="1.5"/>
+  <line x1="1120" y1="809" x2="1131" y2="803" stroke="#2D5A3D" stroke-width="1.4"/>
+  <line x1="1120" y1="809" x2="1131" y2="815" stroke="#2D5A3D" stroke-width="1.4"/>
+  <circle cx="1136" cy="809" r="3.5" fill="#FFFFFF" stroke="#2D5A3D" stroke-width="1.4"/>
+  <polyline points="810,309 1020,309 1020,133 1120,133" fill="none" stroke="#4D6A57" stroke-width="1.3"/>
+  <line x1="802" y1="303" x2="802" y2="315" stroke="#2D5A3D" stroke-width="1.5"/>
+  <line x1="797" y1="303" x2="797" y2="315" stroke="#2D5A3D" stroke-width="1.5"/>
+  <line x1="1120" y1="133" x2="1131" y2="127" stroke="#2D5A3D" stroke-width="1.4"/>
+  <line x1="1120" y1="133" x2="1131" y2="139" stroke="#2D5A3D" stroke-width="1.4"/>
+  <circle cx="1136" cy="133" r="3.5" fill="#FFFFFF" stroke="#2D5A3D" stroke-width="1.4"/>
+  <polyline points="306,79 492,79 492,160 1050,160 1050,115 1120,115" fill="none" stroke="#4D6A57" stroke-width="1.3"/>
+  <line x1="298" y1="73" x2="298" y2="85" stroke="#2D5A3D" stroke-width="1.5"/>
+  <line x1="293" y1="73" x2="293" y2="85" stroke="#2D5A3D" stroke-width="1.5"/>
+  <line x1="1120" y1="115" x2="1131" y2="109" stroke="#2D5A3D" stroke-width="1.4"/>
+  <line x1="1120" y1="115" x2="1131" y2="121" stroke="#2D5A3D" stroke-width="1.4"/>
+  <circle cx="1136" cy="115" r="3.5" fill="#FFFFFF" stroke="#2D5A3D" stroke-width="1.4"/>
+  <line x1="645" y1="504" x2="645" y2="565" stroke="#4D6A57" stroke-width="1.4"/>
+  <line x1="639" y1="512" x2="651" y2="512" stroke="#2D5A3D" stroke-width="1.5"/>
+  <line x1="645" y1="565" x2="639" y2="555" stroke="#2D5A3D" stroke-width="1.4"/>
+  <line x1="645" y1="565" x2="651" y2="555" stroke="#2D5A3D" stroke-width="1.4"/>
+  <polyline points="810,315 848,315 848,770 810,770" fill="none" stroke="#4D6A57" stroke-width="1.4"/>
+  <line x1="802" y1="309" x2="802" y2="321" stroke="#2D5A3D" stroke-width="1.5"/>
+  <line x1="797" y1="309" x2="797" y2="321" stroke="#2D5A3D" stroke-width="1.5"/>
+  <line x1="810" y1="770" x2="799" y2="764" stroke="#2D5A3D" stroke-width="1.4"/>
+  <line x1="810" y1="770" x2="799" y2="776" stroke="#2D5A3D" stroke-width="1.4"/>
+  <circle cx="794" cy="770" r="3.5" fill="#FFFFFF" stroke="#2D5A3D" stroke-width="1.4"/>
+  <rect x="36" y="40" width="270" height="162" rx="4" fill="#FFFFFF" stroke="#222222" stroke-width="1.4"/>
+  <rect x="36" y="40" width="270" height="28" rx="4" fill="#EBF2EC" stroke="#222222" stroke-width="1.4"/>
+  <rect x="36" y="62" width="270" height="6" fill="#EBF2EC"/>
+  <line x1="36" y1="68" x2="306" y2="68" stroke="#222222" stroke-width="1.2"/>
+  <text x="48" y="59" fill="#172A1E" font-family="Consolas, monospace" font-size="13" font-weight="700">users</text>
+  <text x="46" y="82" fill="#2D5A3D" font-family="Consolas, monospace" font-size="10.5" font-weight="700">PK</text>
+  <text x="84" y="82" fill="#111111" font-family="Consolas, monospace" font-size="11.5">id</text>
+  <text x="296" y="82" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <text x="84" y="100" fill="#111111" font-family="Consolas, monospace" font-size="11.5">full_name</text>
+  <text x="296" y="100" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">TEXT</text>
+  <text x="46" y="118" fill="#2D5A3D" font-family="Consolas, monospace" font-size="10.5" font-weight="700">UK</text>
+  <text x="84" y="118" fill="#111111" font-family="Consolas, monospace" font-size="11.5">email</text>
+  <text x="296" y="118" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">TEXT</text>
+  <text x="84" y="136" fill="#111111" font-family="Consolas, monospace" font-size="11.5">phone</text>
+  <text x="296" y="136" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">TEXT</text>
+  <text x="84" y="154" fill="#111111" font-family="Consolas, monospace" font-size="11.5">password_hash</text>
+  <text x="296" y="154" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">TEXT</text>
+  <text x="84" y="172" fill="#111111" font-family="Consolas, monospace" font-size="11.5">role</text>
+  <text x="296" y="172" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">TEXT</text>
+  <text x="84" y="190" fill="#111111" font-family="Consolas, monospace" font-size="11.5">created_at</text>
+  <text x="296" y="190" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">TEXT</text>
+  <rect x="36" y="230" width="270" height="180" rx="4" fill="#FFFFFF" stroke="#222222" stroke-width="1.4"/>
+  <rect x="36" y="230" width="270" height="28" rx="4" fill="#EBF2EC" stroke="#222222" stroke-width="1.4"/>
+  <rect x="36" y="252" width="270" height="6" fill="#EBF2EC"/>
+  <line x1="36" y1="258" x2="306" y2="258" stroke="#222222" stroke-width="1.2"/>
+  <text x="48" y="249" fill="#172A1E" font-family="Consolas, monospace" font-size="13" font-weight="700">zones</text>
+  <text x="46" y="272" fill="#2D5A3D" font-family="Consolas, monospace" font-size="10.5" font-weight="700">PK</text>
+  <text x="84" y="272" fill="#111111" font-family="Consolas, monospace" font-size="11.5">id</text>
+  <text x="296" y="272" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <text x="46" y="290" fill="#2D5A3D" font-family="Consolas, monospace" font-size="10.5" font-weight="700">UK</text>
+  <text x="84" y="290" fill="#111111" font-family="Consolas, monospace" font-size="11.5">name</text>
+  <text x="296" y="290" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">TEXT</text>
+  <text x="46" y="308" fill="#2D5A3D" font-family="Consolas, monospace" font-size="10.5" font-weight="700">UK</text>
+  <text x="84" y="308" fill="#111111" font-family="Consolas, monospace" font-size="11.5">code</text>
+  <text x="296" y="308" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">TEXT</text>
+  <text x="84" y="326" fill="#111111" font-family="Consolas, monospace" font-size="11.5">description</text>
+  <text x="296" y="326" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">TEXT</text>
+  <text x="84" y="344" fill="#111111" font-family="Consolas, monospace" font-size="11.5">distance_to_water</text>
+  <text x="296" y="344" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <text x="84" y="362" fill="#111111" font-family="Consolas, monospace" font-size="11.5">surface_type</text>
+  <text x="296" y="362" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">TEXT</text>
+  <text x="84" y="380" fill="#111111" font-family="Consolas, monospace" font-size="11.5">map_x</text>
+  <text x="296" y="380" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <text x="84" y="398" fill="#111111" font-family="Consolas, monospace" font-size="11.5">map_y</text>
+  <text x="296" y="398" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <rect x="36" y="435" width="270" height="126" rx="4" fill="#FFFFFF" stroke="#222222" stroke-width="1.4"/>
+  <rect x="36" y="435" width="270" height="28" rx="4" fill="#EBF2EC" stroke="#222222" stroke-width="1.4"/>
+  <rect x="36" y="457" width="270" height="6" fill="#EBF2EC"/>
+  <line x1="36" y1="463" x2="306" y2="463" stroke="#222222" stroke-width="1.2"/>
+  <text x="48" y="454" fill="#172A1E" font-family="Consolas, monospace" font-size="13" font-weight="700">spot_types</text>
+  <text x="46" y="477" fill="#2D5A3D" font-family="Consolas, monospace" font-size="10.5" font-weight="700">PK</text>
+  <text x="84" y="477" fill="#111111" font-family="Consolas, monospace" font-size="11.5">id</text>
+  <text x="296" y="477" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <text x="46" y="495" fill="#2D5A3D" font-family="Consolas, monospace" font-size="10.5" font-weight="700">UK</text>
+  <text x="84" y="495" fill="#111111" font-family="Consolas, monospace" font-size="11.5">name</text>
+  <text x="296" y="495" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">TEXT</text>
+  <text x="84" y="513" fill="#111111" font-family="Consolas, monospace" font-size="11.5">category</text>
+  <text x="296" y="513" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">TEXT</text>
+  <text x="84" y="531" fill="#111111" font-family="Consolas, monospace" font-size="11.5">description</text>
+  <text x="296" y="531" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">TEXT</text>
+  <text x="84" y="549" fill="#111111" font-family="Consolas, monospace" font-size="11.5">image_path</text>
+  <text x="296" y="549" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">TEXT</text>
+  <rect x="36" y="595" width="270" height="90" rx="4" fill="#FFFFFF" stroke="#222222" stroke-width="1.4"/>
+  <rect x="36" y="595" width="270" height="28" rx="4" fill="#EBF2EC" stroke="#222222" stroke-width="1.4"/>
+  <rect x="36" y="617" width="270" height="6" fill="#EBF2EC"/>
+  <line x1="36" y1="623" x2="306" y2="623" stroke="#222222" stroke-width="1.2"/>
+  <text x="48" y="614" fill="#172A1E" font-family="Consolas, monospace" font-size="13" font-weight="700">amenities</text>
+  <text x="46" y="637" fill="#2D5A3D" font-family="Consolas, monospace" font-size="10.5" font-weight="700">PK</text>
+  <text x="84" y="637" fill="#111111" font-family="Consolas, monospace" font-size="11.5">id</text>
+  <text x="296" y="637" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <text x="46" y="655" fill="#2D5A3D" font-family="Consolas, monospace" font-size="10.5" font-weight="700">UK</text>
+  <text x="84" y="655" fill="#111111" font-family="Consolas, monospace" font-size="11.5">name</text>
+  <text x="296" y="655" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">TEXT</text>
+  <text x="84" y="673" fill="#111111" font-family="Consolas, monospace" font-size="11.5">category</text>
+  <text x="296" y="673" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">TEXT</text>
+  <rect x="36" y="715" width="270" height="144" rx="4" fill="#FFFFFF" stroke="#222222" stroke-width="1.4"/>
+  <rect x="36" y="715" width="270" height="28" rx="4" fill="#EBF2EC" stroke="#222222" stroke-width="1.4"/>
+  <rect x="36" y="737" width="270" height="6" fill="#EBF2EC"/>
+  <line x1="36" y1="743" x2="306" y2="743" stroke="#222222" stroke-width="1.2"/>
+  <text x="48" y="734" fill="#172A1E" font-family="Consolas, monospace" font-size="13" font-weight="700">equipment</text>
+  <text x="46" y="757" fill="#2D5A3D" font-family="Consolas, monospace" font-size="10.5" font-weight="700">PK</text>
+  <text x="84" y="757" fill="#111111" font-family="Consolas, monospace" font-size="11.5">id</text>
+  <text x="296" y="757" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <text x="46" y="775" fill="#2D5A3D" font-family="Consolas, monospace" font-size="10.5" font-weight="700">UK</text>
+  <text x="84" y="775" fill="#111111" font-family="Consolas, monospace" font-size="11.5">name</text>
+  <text x="296" y="775" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">TEXT</text>
+  <text x="84" y="793" fill="#111111" font-family="Consolas, monospace" font-size="11.5">category</text>
+  <text x="296" y="793" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">TEXT</text>
+  <text x="84" y="811" fill="#111111" font-family="Consolas, monospace" font-size="11.5">price_per_day</text>
+  <text x="296" y="811" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <text x="84" y="829" fill="#111111" font-family="Consolas, monospace" font-size="11.5">total_stock</text>
+  <text x="296" y="829" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <text x="84" y="847" fill="#111111" font-family="Consolas, monospace" font-size="11.5">description</text>
+  <text x="296" y="847" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">TEXT</text>
+  <rect x="36" y="890" width="270" height="126" rx="4" fill="#FFFFFF" stroke="#222222" stroke-width="1.4"/>
+  <rect x="36" y="890" width="270" height="28" rx="4" fill="#EBF2EC" stroke="#222222" stroke-width="1.4"/>
+  <rect x="36" y="912" width="270" height="6" fill="#EBF2EC"/>
+  <line x1="36" y1="918" x2="306" y2="918" stroke="#222222" stroke-width="1.2"/>
+  <text x="48" y="909" fill="#172A1E" font-family="Consolas, monospace" font-size="13" font-weight="700">services</text>
+  <text x="46" y="932" fill="#2D5A3D" font-family="Consolas, monospace" font-size="10.5" font-weight="700">PK</text>
+  <text x="84" y="932" fill="#111111" font-family="Consolas, monospace" font-size="11.5">id</text>
+  <text x="296" y="932" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <text x="46" y="950" fill="#2D5A3D" font-family="Consolas, monospace" font-size="10.5" font-weight="700">UK</text>
+  <text x="84" y="950" fill="#111111" font-family="Consolas, monospace" font-size="11.5">name</text>
+  <text x="296" y="950" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">TEXT</text>
+  <text x="84" y="968" fill="#111111" font-family="Consolas, monospace" font-size="11.5">unit</text>
+  <text x="296" y="968" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">TEXT</text>
+  <text x="84" y="986" fill="#111111" font-family="Consolas, monospace" font-size="11.5">price</text>
+  <text x="296" y="986" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <text x="84" y="1004" fill="#111111" font-family="Consolas, monospace" font-size="11.5">description</text>
+  <text x="296" y="1004" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">TEXT</text>
+  <rect x="520" y="270" width="290" height="234" rx="4" fill="#FFFFFF" stroke="#222222" stroke-width="1.4"/>
+  <rect x="520" y="270" width="290" height="28" rx="4" fill="#EBF2EC" stroke="#222222" stroke-width="1.4"/>
+  <rect x="520" y="292" width="290" height="6" fill="#EBF2EC"/>
+  <line x1="520" y1="298" x2="810" y2="298" stroke="#222222" stroke-width="1.2"/>
+  <text x="532" y="289" fill="#172A1E" font-family="Consolas, monospace" font-size="13" font-weight="700">spots</text>
+  <text x="530" y="312" fill="#2D5A3D" font-family="Consolas, monospace" font-size="10.5" font-weight="700">PK</text>
+  <text x="568" y="312" fill="#111111" font-family="Consolas, monospace" font-size="11.5">id</text>
+  <text x="800" y="312" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <text x="530" y="330" fill="#2D5A3D" font-family="Consolas, monospace" font-size="10.5" font-weight="700">UK</text>
+  <text x="568" y="330" fill="#111111" font-family="Consolas, monospace" font-size="11.5">code</text>
+  <text x="800" y="330" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">TEXT</text>
+  <text x="568" y="348" fill="#111111" font-family="Consolas, monospace" font-size="11.5">title</text>
+  <text x="800" y="348" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">TEXT</text>
+  <text x="530" y="366" fill="#2D5A3D" font-family="Consolas, monospace" font-size="10.5" font-weight="700">FK</text>
+  <text x="568" y="366" fill="#111111" font-family="Consolas, monospace" font-size="11.5">zone_id</text>
+  <text x="800" y="366" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <text x="530" y="384" fill="#2D5A3D" font-family="Consolas, monospace" font-size="10.5" font-weight="700">FK</text>
+  <text x="568" y="384" fill="#111111" font-family="Consolas, monospace" font-size="11.5">spot_type_id</text>
+  <text x="800" y="384" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <text x="568" y="402" fill="#111111" font-family="Consolas, monospace" font-size="11.5">capacity</text>
+  <text x="800" y="402" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <text x="568" y="420" fill="#111111" font-family="Consolas, monospace" font-size="11.5">area_sqm</text>
+  <text x="800" y="420" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <text x="568" y="438" fill="#111111" font-family="Consolas, monospace" font-size="11.5">price_per_night</text>
+  <text x="800" y="438" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <text x="568" y="456" fill="#111111" font-family="Consolas, monospace" font-size="11.5">status</text>
+  <text x="800" y="456" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">TEXT</text>
+  <text x="568" y="474" fill="#111111" font-family="Consolas, monospace" font-size="11.5">description</text>
+  <text x="800" y="474" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">TEXT</text>
+  <text x="568" y="492" fill="#111111" font-family="Consolas, monospace" font-size="11.5">image_path</text>
+  <text x="800" y="492" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">TEXT</text>
+  <rect x="520" y="565" width="290" height="72" rx="4" fill="#FFFFFF" stroke="#222222" stroke-width="1.4"/>
+  <rect x="520" y="565" width="290" height="28" rx="4" fill="#EBF2EC" stroke="#222222" stroke-width="1.4"/>
+  <rect x="520" y="587" width="290" height="6" fill="#EBF2EC"/>
+  <line x1="520" y1="593" x2="810" y2="593" stroke="#222222" stroke-width="1.2"/>
+  <text x="532" y="584" fill="#172A1E" font-family="Consolas, monospace" font-size="13" font-weight="700">spot_amenities</text>
+  <text x="530" y="607" fill="#2D5A3D" font-family="Consolas, monospace" font-size="10.5" font-weight="700">PK,FK</text>
+  <text x="568" y="607" fill="#111111" font-family="Consolas, monospace" font-size="11.5">spot_id</text>
+  <text x="800" y="607" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <text x="530" y="625" fill="#2D5A3D" font-family="Consolas, monospace" font-size="10.5" font-weight="700">PK,FK</text>
+  <text x="568" y="625" fill="#111111" font-family="Consolas, monospace" font-size="11.5">amenity_id</text>
+  <text x="800" y="625" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <rect x="520" y="695" width="290" height="216" rx="4" fill="#FFFFFF" stroke="#222222" stroke-width="1.4"/>
+  <rect x="520" y="695" width="290" height="28" rx="4" fill="#EBF2EC" stroke="#222222" stroke-width="1.4"/>
+  <rect x="520" y="717" width="290" height="6" fill="#EBF2EC"/>
+  <line x1="520" y1="723" x2="810" y2="723" stroke="#222222" stroke-width="1.2"/>
+  <text x="532" y="714" fill="#172A1E" font-family="Consolas, monospace" font-size="13" font-weight="700">bookings</text>
+  <text x="530" y="737" fill="#2D5A3D" font-family="Consolas, monospace" font-size="10.5" font-weight="700">PK</text>
+  <text x="568" y="737" fill="#111111" font-family="Consolas, monospace" font-size="11.5">id</text>
+  <text x="800" y="737" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <text x="530" y="755" fill="#2D5A3D" font-family="Consolas, monospace" font-size="10.5" font-weight="700">FK</text>
+  <text x="568" y="755" fill="#111111" font-family="Consolas, monospace" font-size="11.5">user_id</text>
+  <text x="800" y="755" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <text x="530" y="773" fill="#2D5A3D" font-family="Consolas, monospace" font-size="10.5" font-weight="700">FK</text>
+  <text x="568" y="773" fill="#111111" font-family="Consolas, monospace" font-size="11.5">spot_id</text>
+  <text x="800" y="773" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <text x="568" y="791" fill="#111111" font-family="Consolas, monospace" font-size="11.5">check_in</text>
+  <text x="800" y="791" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">TEXT</text>
+  <text x="568" y="809" fill="#111111" font-family="Consolas, monospace" font-size="11.5">check_out</text>
+  <text x="800" y="809" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">TEXT</text>
+  <text x="568" y="827" fill="#111111" font-family="Consolas, monospace" font-size="11.5">guests_count</text>
+  <text x="800" y="827" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <text x="568" y="845" fill="#111111" font-family="Consolas, monospace" font-size="11.5">status</text>
+  <text x="800" y="845" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">TEXT</text>
+  <text x="568" y="863" fill="#111111" font-family="Consolas, monospace" font-size="11.5">total_price</text>
+  <text x="800" y="863" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <text x="568" y="881" fill="#111111" font-family="Consolas, monospace" font-size="11.5">notes</text>
+  <text x="800" y="881" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">TEXT</text>
+  <text x="568" y="899" fill="#111111" font-family="Consolas, monospace" font-size="11.5">created_at</text>
+  <text x="800" y="899" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">TEXT</text>
+  <rect x="1120" y="40" width="290" height="162" rx="4" fill="#FFFFFF" stroke="#222222" stroke-width="1.4"/>
+  <rect x="1120" y="40" width="290" height="28" rx="4" fill="#EBF2EC" stroke="#222222" stroke-width="1.4"/>
+  <rect x="1120" y="62" width="290" height="6" fill="#EBF2EC"/>
+  <line x1="1120" y1="68" x2="1410" y2="68" stroke="#222222" stroke-width="1.2"/>
+  <text x="1132" y="59" fill="#172A1E" font-family="Consolas, monospace" font-size="13" font-weight="700">reviews</text>
+  <text x="1130" y="82" fill="#2D5A3D" font-family="Consolas, monospace" font-size="10.5" font-weight="700">PK</text>
+  <text x="1168" y="82" fill="#111111" font-family="Consolas, monospace" font-size="11.5">id</text>
+  <text x="1400" y="82" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <text x="1130" y="100" fill="#2D5A3D" font-family="Consolas, monospace" font-size="10.5" font-weight="700">UK,FK</text>
+  <text x="1168" y="100" fill="#111111" font-family="Consolas, monospace" font-size="11.5">booking_id</text>
+  <text x="1400" y="100" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <text x="1130" y="118" fill="#2D5A3D" font-family="Consolas, monospace" font-size="10.5" font-weight="700">FK</text>
+  <text x="1168" y="118" fill="#111111" font-family="Consolas, monospace" font-size="11.5">user_id</text>
+  <text x="1400" y="118" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <text x="1130" y="136" fill="#2D5A3D" font-family="Consolas, monospace" font-size="10.5" font-weight="700">FK</text>
+  <text x="1168" y="136" fill="#111111" font-family="Consolas, monospace" font-size="11.5">spot_id</text>
+  <text x="1400" y="136" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <text x="1168" y="154" fill="#111111" font-family="Consolas, monospace" font-size="11.5">rating</text>
+  <text x="1400" y="154" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <text x="1168" y="172" fill="#111111" font-family="Consolas, monospace" font-size="11.5">comment</text>
+  <text x="1400" y="172" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">TEXT</text>
+  <text x="1168" y="190" fill="#111111" font-family="Consolas, monospace" font-size="11.5">created_at</text>
+  <text x="1400" y="190" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">TEXT</text>
+  <rect x="1120" y="265" width="290" height="144" rx="4" fill="#FFFFFF" stroke="#222222" stroke-width="1.4"/>
+  <rect x="1120" y="265" width="290" height="28" rx="4" fill="#EBF2EC" stroke="#222222" stroke-width="1.4"/>
+  <rect x="1120" y="287" width="290" height="6" fill="#EBF2EC"/>
+  <line x1="1120" y1="293" x2="1410" y2="293" stroke="#222222" stroke-width="1.2"/>
+  <text x="1132" y="284" fill="#172A1E" font-family="Consolas, monospace" font-size="13" font-weight="700">payments</text>
+  <text x="1130" y="307" fill="#2D5A3D" font-family="Consolas, monospace" font-size="10.5" font-weight="700">PK</text>
+  <text x="1168" y="307" fill="#111111" font-family="Consolas, monospace" font-size="11.5">id</text>
+  <text x="1400" y="307" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <text x="1130" y="325" fill="#2D5A3D" font-family="Consolas, monospace" font-size="10.5" font-weight="700">FK</text>
+  <text x="1168" y="325" fill="#111111" font-family="Consolas, monospace" font-size="11.5">booking_id</text>
+  <text x="1400" y="325" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <text x="1168" y="343" fill="#111111" font-family="Consolas, monospace" font-size="11.5">amount</text>
+  <text x="1400" y="343" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <text x="1168" y="361" fill="#111111" font-family="Consolas, monospace" font-size="11.5">method</text>
+  <text x="1400" y="361" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">TEXT</text>
+  <text x="1168" y="379" fill="#111111" font-family="Consolas, monospace" font-size="11.5">status</text>
+  <text x="1400" y="379" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">TEXT</text>
+  <text x="1168" y="397" fill="#111111" font-family="Consolas, monospace" font-size="11.5">paid_at</text>
+  <text x="1400" y="397" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">TEXT</text>
+  <rect x="1120" y="560" width="290" height="126" rx="4" fill="#FFFFFF" stroke="#222222" stroke-width="1.4"/>
+  <rect x="1120" y="560" width="290" height="28" rx="4" fill="#EBF2EC" stroke="#222222" stroke-width="1.4"/>
+  <rect x="1120" y="582" width="290" height="6" fill="#EBF2EC"/>
+  <line x1="1120" y1="588" x2="1410" y2="588" stroke="#222222" stroke-width="1.2"/>
+  <text x="1132" y="579" fill="#172A1E" font-family="Consolas, monospace" font-size="13" font-weight="700">booking_equipment</text>
+  <text x="1130" y="602" fill="#2D5A3D" font-family="Consolas, monospace" font-size="10.5" font-weight="700">PK,FK</text>
+  <text x="1168" y="602" fill="#111111" font-family="Consolas, monospace" font-size="11.5">booking_id</text>
+  <text x="1400" y="602" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <text x="1130" y="620" fill="#2D5A3D" font-family="Consolas, monospace" font-size="10.5" font-weight="700">PK,FK</text>
+  <text x="1168" y="620" fill="#111111" font-family="Consolas, monospace" font-size="11.5">equipment_id</text>
+  <text x="1400" y="620" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <text x="1168" y="638" fill="#111111" font-family="Consolas, monospace" font-size="11.5">quantity</text>
+  <text x="1400" y="638" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <text x="1168" y="656" fill="#111111" font-family="Consolas, monospace" font-size="11.5">days</text>
+  <text x="1400" y="656" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <text x="1168" y="674" fill="#111111" font-family="Consolas, monospace" font-size="11.5">price_snapshot</text>
+  <text x="1400" y="674" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <rect x="1120" y="770" width="290" height="108" rx="4" fill="#FFFFFF" stroke="#222222" stroke-width="1.4"/>
+  <rect x="1120" y="770" width="290" height="28" rx="4" fill="#EBF2EC" stroke="#222222" stroke-width="1.4"/>
+  <rect x="1120" y="792" width="290" height="6" fill="#EBF2EC"/>
+  <line x1="1120" y1="798" x2="1410" y2="798" stroke="#222222" stroke-width="1.2"/>
+  <text x="1132" y="789" fill="#172A1E" font-family="Consolas, monospace" font-size="13" font-weight="700">booking_services</text>
+  <text x="1130" y="812" fill="#2D5A3D" font-family="Consolas, monospace" font-size="10.5" font-weight="700">PK,FK</text>
+  <text x="1168" y="812" fill="#111111" font-family="Consolas, monospace" font-size="11.5">booking_id</text>
+  <text x="1400" y="812" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <text x="1130" y="830" fill="#2D5A3D" font-family="Consolas, monospace" font-size="10.5" font-weight="700">PK,FK</text>
+  <text x="1168" y="830" fill="#111111" font-family="Consolas, monospace" font-size="11.5">service_id</text>
+  <text x="1400" y="830" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <text x="1168" y="848" fill="#111111" font-family="Consolas, monospace" font-size="11.5">quantity</text>
+  <text x="1400" y="848" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+  <text x="1168" y="866" fill="#111111" font-family="Consolas, monospace" font-size="11.5">price_snapshot</text>
+  <text x="1400" y="866" text-anchor="end" fill="#666666" font-family="Consolas, monospace" font-size="10.5">INTEGER</text>
+</svg>
