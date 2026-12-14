@@ -1,0 +1,80 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Прокат и услуги | Управление{% endblock %}
+
+{% block admin_content %}
+<div class="admin-topbar">
+  <div>
+    <h1 class="admin-title">Прокат снаряжения и услуги</h1>
+    <div class="list-row-sub">Редактирование складских остатков и тарифов</div>
+  </div>
+</div>
+
+<div class="admin-card" style="margin-bottom:24px;">
+  <h2 class="panel-title" style="margin-bottom:14px;">Склад снаряжения</h2>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Позиция</th>
+          <th>Категория</th>
+          <th class="right">Выдач всего</th>
+          <th class="right">Выручка</th>
+          <th>Цена / сут и склад</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for eq in equipment_stats %}
+          <tr>
+            <td style="font-weight:500;">{{ eq.name }}</td>
+            <td style="color:var(--text-secondary);">{{ eq_category_labels.get(eq.category, eq.category) }}</td>
+            <td class="right mono">{{ eq.times_rented }}</td>
+            <td class="right mono">{{ eq.total_revenue | rub }}</td>
+            <td>
+              <form method="post" style="display:flex;align-items:center;gap:8px;">
+                <input type="hidden" name="kind" value="equipment_update">
+                <input type="hidden" name="id" value="{{ eq.id }}">
+                <input class="input mono" type="number" name="price_per_day" value="{{ eq.price_per_day }}" min="50" step="50" style="width:96px;height:32px;">
+                <input class="input mono" type="number" name="total_stock" value="{{ eq.total_stock }}" min="0" style="width:72px;height:32px;">
+                <button type="submit" class="btn btn-secondary btn-sm" style="height:32px;">Обновить</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="admin-card">
+  <h2 class="panel-title" style="margin-bottom:14px;">Дополнительные услуги</h2>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Услуга</th>
+          <th>Единица</th>
+          <th>Описание</th>
+          <th>Стоимость (₽)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for srv in services %}
+          <tr>
+            <td style="font-weight:500;">{{ srv.name }}</td>
+            <td style="color:var(--text-muted);">{{ srv.unit }}</td>
+            <td style="color:var(--text-secondary);">{{ srv.description }}</td>
+            <td>
+              <form method="post" style="display:flex;align-items:center;gap:8px;">
+                <input type="hidden" name="kind" value="service_update">
+                <input type="hidden" name="id" value="{{ srv.id }}">
+                <input class="input mono" type="number" name="price" value="{{ srv.price }}" min="100" step="50" style="width:100px;height:32px;">
+                <button type="submit" class="btn btn-secondary btn-sm" style="height:32px;">Обновить</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
