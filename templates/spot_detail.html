@@ -1,0 +1,253 @@
+{% extends "base.html" %}
+{% block title %}{{ spot.title }} | Сосновый берег{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
+      <a class="link-quiet" href="{{ url_for('catalog') }}" style="padding-left:0;">← Все локации</a>
+      {% if spot.status == 'maintenance' %}
+        <span class="status-indicator">
+          <span class="status-dot {{ spot.status }}"></span>{{ status_labels[spot.status] }}
+        </span>
+      {% endif %}
+    </div>
+    <h1 class="page-title">{{ spot.title }}</h1>
+    <p class="section-desc">{{ spot.type_name }} · {{ spot.zone_name }} ({{ spot.distance_to_water }} м до озера) · {{ spot.surface_type }}</p>
+  </div>
+</section>
+
+<div class="container detail-layout">
+  <div style="display:flex;flex-direction:column;gap:24px;">
+    <div class="detail-hero-media">
+      <img src="{{ url_for('static', filename=spot.image_path) }}" alt="{{ spot.title }}">
+    </div>
+
+    <div class="panel">
+      <h2 class="panel-title" style="margin-bottom:12px;">О локации</h2>
+      <p style="margin:0 0 20px;color:var(--text-secondary);">{{ spot.description }}</p>
+      <div class="booking-cols" style="padding-bottom:0;border-bottom:none;">
+        <div>
+          <div class="kv-label">Вместимость</div>
+          <div class="kv-value">до {{ spot.capacity }} человек</div>
+        </div>
+        <div>
+          <div class="kv-label">Площадь</div>
+          <div class="kv-value mono">{{ spot.area_sqm }} м²</div>
+        </div>
+        <div>
+          <div class="kv-label">До воды</div>
+          <div class="kv-value mono">{{ spot.distance_to_water }} м</div>
+        </div>
+        <div>
+          <div class="kv-label">Рейтинг</div>
+          <div class="kv-value mono">
+            {% if spot.reviews_count > 0 %}{{ spot.avg_rating }} / 5 ({{ spot.reviews_count }}){% else %}Пока нет оценок{% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 class="panel-title" style="margin-bottom:14px;">Удобства и особенности</h2>
+      <div class="amenities-grid">
+        {% for am in amenities %}
+          <span class="amenity-chip">{{ am.name }}</span>
+        {% else %}
+          <span class="list-row-sub">Базовая комплектация</span>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 class="panel-title" style="margin-bottom:12px;">Ближайшие занятые даты</h2>
+      {% if booked_ranges %}
+        <div class="list-rows">
+          {% for br in booked_ranges %}
+            <div class="list-row">
+              <span class="mono">{{ br.check_in }} → {{ br.check_out }}</span>
+              <span class="status-indicator">
+                <span class="status-dot {{ br.status }}"></span>{{ status_labels[br.status] }}
+              </span>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="list-row-sub" style="margin:0;">На ближайшие недели эта локация полностью свободна.</p>
+      {% endif %}
+    </div>
+
+    <div class="panel">
+      <h2 class="panel-title" style="margin-bottom:14px;">Отзывы гостей ({{ reviews | length }})</h2>
+      {% if reviews %}
+        <div class="list-rows">
+          {% for rev in reviews %}
+            <div class="list-row" style="align-items:flex-start;">
+              <div>
+                <div class="list-row-title">{{ rev.full_name }}</div>
+                <p style="margin:6px 0 4px;font-size:14px;color:var(--text-secondary);">{{ rev.comment }}</p>
+                <div class="list-row-sub mono">{{ rev.created_at[:10] }}</div>
+              </div>
+              <div class="mono" style="color:var(--accent);font-weight:500;">{{ rev.rating }}.0 / 5</div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="list-row-sub" style="margin:0;">Отзывов по этой локации пока нет.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <aside>
+    <form class="booking-card" method="post" id="booking-form" data-price="{{ spot.price_per_night }}">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;">
+        <div class="spot-price" style="font-size:22px;">{{ spot.price_per_night | rub }} <span>/ ночь</span></div>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="field">
+          <label for="b_in">Дата заезда</label>
+          <input class="input" id="b_in" type="date" name="check_in" value="{{ check_in }}" required>
+        </div>
+        <div class="field">
+          <label for="b_out">Дата выезда</label>
+          <input class="input" id="b_out" type="date" name="check_out" value="{{ check_out }}" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="b_guests">Количество гостей (максимум {{ spot.capacity }})</label>
+        <input class="input" id="b_guests" type="number" name="guests_count" min="1" max="{{ spot.capacity }}" value="2" required>
+      </div>
+
+      <div>
+        <div class="filter-group-title" style="margin-bottom:8px;">Добавить прокат снаряжения (за сутки)</div>
+        <div>
+          {% for eq in equipment_list %}
+            <div class="addon-row">
+              <div>
+                <div style="font-size:13px;font-weight:500;">{{ eq.name }}</div>
+                <div class="list-row-sub mono">{{ eq.price_per_day | rub }} / сут · свободно {{ [eq.available_stock, 0] | max }}</div>
+              </div>
+              <input
+                class="input qty-input eq-qty"
+                type="number"
+                name="eq_{{ eq.id }}"
+                min="0"
+                max="{{ [eq.available_stock, 0] | max }}"
+                value="0"
+                data-price="{{ eq.price_per_day }}"
+              >
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div>
+        <div class="filter-group-title" style="margin-bottom:8px;">Дополнительные услуги</div>
+        <div>
+          {% for srv in services_list %}
+            <div class="addon-row">
+              <div>
+                <div style="font-size:13px;font-weight:500;">{{ srv.name }}</div>
+                <div class="list-row-sub mono">{{ srv.price | rub }} / {{ srv.unit }}</div>
+              </div>
+              <input
+                class="input qty-input srv-qty"
+                type="number"
+                name="srv_{{ srv.id }}"
+                min="0"
+                max="10"
+                value="0"
+                data-price="{{ srv.price }}"
+              >
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="b_notes">Комментарий к заезду</label>
+        <textarea class="textarea" id="b_notes" name="notes" rows="2" placeholder="Время прибытия, пожелания по дровам или размещению"></textarea>
+      </div>
+
+      <div class="price-summary">
+        <div class="price-row">
+          <span>Проживание (<span id="calc-nights" class="mono">3</span> ночей)</span>
+          <span class="mono" id="calc-stay">0 ₽</span>
+        </div>
+        <div class="price-row">
+          <span>Прокат снаряжения</span>
+          <span class="mono" id="calc-eq">0 ₽</span>
+        </div>
+        <div class="price-row">
+          <span>Дополнительные услуги</span>
+          <span class="mono" id="calc-srv">0 ₽</span>
+        </div>
+        <div class="price-row price-total">
+          <span>Итого к оплате</span>
+          <span class="mono" id="calc-total">0 ₽</span>
+        </div>
+      </div>
+
+      {% if spot.status == 'maintenance' %}
+        <button type="button" class="btn btn-secondary btn-lg" disabled style="opacity:0.6;cursor:not-allowed;">Локация на обслуживании</button>
+      {% elif current_user %}
+        <button type="submit" class="btn btn-primary btn-lg">Оформить бронирование</button>
+      {% else %}
+        <a class="btn btn-primary btn-lg" href="{{ url_for('login', next=request.path) }}">Войти и забронировать</a>
+      {% endif %}
+    </form>
+  </aside>
+</div>
+
+<script>
+(function () {
+  var form = document.getElementById("booking-form");
+  if (!form) return;
+  var pricePerNight = parseInt(form.dataset.price || "0", 10);
+  var inEl = document.getElementById("b_in");
+  var outEl = document.getElementById("b_out");
+  var eqInputs = form.querySelectorAll(".eq-qty");
+  var srvInputs = form.querySelectorAll(".srv-qty");
+
+  function fmt(n) {
+    return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽";
+  }
+
+  function recalc() {
+    var d1 = new Date(inEl.value);
+    var d2 = new Date(outEl.value);
+    var nights = Math.round((d2 - d1) / 86400000);
+    if (isNaN(nights) || nights < 1) nights = 0;
+
+    var stay = nights * pricePerNight;
+    var eqSum = 0;
+    eqInputs.forEach(function (inp) {
+      var q = parseInt(inp.value || "0", 10);
+      var p = parseInt(inp.dataset.price || "0", 10);
+      if (q > 0) eqSum += q * p * nights;
+    });
+
+    var srvSum = 0;
+    srvInputs.forEach(function (inp) {
+      var q = parseInt(inp.value || "0", 10);
+      var p = parseInt(inp.dataset.price || "0", 10);
+      if (q > 0) srvSum += q * p;
+    });
+
+    document.getElementById("calc-nights").textContent = nights;
+    document.getElementById("calc-stay").textContent = fmt(stay);
+    document.getElementById("calc-eq").textContent = fmt(eqSum);
+    document.getElementById("calc-srv").textContent = fmt(srvSum);
+    document.getElementById("calc-total").textContent = fmt(stay + eqSum + srvSum);
+  }
+
+  inEl.addEventListener("change", recalc);
+  outEl.addEventListener("change", recalc);
+  eqInputs.forEach(function (el) { el.addEventListener("input", recalc); });
+  srvInputs.forEach(function (el) { el.addEventListener("input", recalc); });
+  recalc();
+})();
+</script>
+{% endblock %}
