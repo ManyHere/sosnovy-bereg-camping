@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}Мои бронирования | Сосновый берег{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container" style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+    <div>
+      <h1 class="page-title">Мои бронирования</h1>
+      <p class="section-desc">{{ current_user.full_name }} · {{ current_user.email }} · {{ current_user.phone }}</p>
+    </div>
+    <a class="btn btn-primary" href="{{ url_for('catalog') }}">Новое бронирование</a>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container" style="display:flex;flex-direction:column;gap:20px;">
+    {% if bookings %}
+      {% for b in bookings %}
+        <article class="booking-item">
+          <div class="booking-item-head">
+            <div>
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap;">
+                <span class="mono" style="font-size:13px;color:var(--text-muted);">Бронь №{{ b.id }}</span>
+                <span class="spot-code">{{ b.spot_code }}</span>
+                <span class="status-indicator">
+                  <span class="status-dot {{ b.status }}"></span>{{ status_labels[b.status] }}
+                </span>
+              </div>
+              <h2 style="margin:0;font-size:20px;font-weight:500;">
+                <a href="{{ url_for('spot_detail', spot_id=b.spot_id) }}">{{ b.spot_title }}</a>
+              </h2>
+              <div class="list-row-sub">{{ b.zone_name }} · {{ b.type_name }}</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="mono" style="font-size:20px;font-weight:500;">{{ b.total_price | rub }}</div>
+              <div class="list-row-sub mono">
+                Оплачено: {{ b.paid_amount | rub }}
+                {% if b.balance_due > 0 and b.status != 'cancelled' %}
+                  · Остаток: {{ b.balance_due | rub }}
+                {% endif %}
+              </div>
+            </div>
+          </div>
+
+          <div class="booking-cols">
+            <div>
+              <div class="kv-label">Даты заезда и выезда</div>
+              <div class="kv-value mono">{{ b.check_in }} → {{ b.check_out }} ({{ b.nights }} н.)</div>
+            </div>
+            <div>
+              <div class="kv-label">Гостей</div>
+              <div class="kv-value">{{ b.guests_count }} чел.</div>
+            </div>
+            <div>
+              <div class="kv-label">Проживание</div>
+              <div class="kv-value mono">{{ b.stay_price | rub }}</div>
+            </div>
+            <div>
+              <div class="kv-label">Снаряжение и услуги</div>
+              <div class="kv-value mono">{{ (b.equipment_price + b.services_price) | rub }}</div>
+            </div>
+          </div>
+
+          {% if b.equipment_items or b.service_items %}
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;font-size:13px;color:var(--text-secondary);">
+              {% if b.equipment_items %}
+                <div>
+                  <div style="font-weight:500;color:var(--text-primary);margin-bottom:4px;">Прокат снаряжения</div>
+                  {% for eq in b.equipment_items %}
+                    <div>{{ eq.name }}: <span class="mono">{{ eq.quantity }} шт. × {{ eq.days }} дн.</span></div>
+                  {% endfor %}
+                </div>
+              {% endif %}
+              {% if b.service_items %}
+                <div>
+                  <div style="font-weight:500;color:var(--text-primary);margin-bottom:4px;">Дополнительные услуги</div>
+                  {% for srv in b.service_items %}
+                    <div>{{ srv.name }}: <span class="mono">{{ srv.quantity }} ({{ srv.unit }})</span></div>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            </div>
+          {% endif %}
+
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              {% if b.balance_due > 0 and b.status not in ('cancelled', 'completed') %}
+                <form method="post" action="{{ url_for('pay_booking', booking_id=b.id) }}" style="display:flex;align-items:center;gap:8px;">
+                  <select class="select" name="method" style="height:34px;font-size:13px;">
+                    <option value="sbp">СБП</option>
+                    <option value="card">Банковская карта</option>
+                    <option value="cash">Наличные на месте</option>
+                  </select>
+                  <button type="submit" class="btn btn-primary btn-sm">Оплатить {{ b.balance_due | rub }}</button>
+                </form>
+              {% endif %}
+
+              {% if b.status in ('pending', 'confirmed') %}
+                <form method="post" action="{{ url_for('cancel_booking', booking_id=b.id) }}">
+                  <button type="submit" class="btn btn-danger btn-sm">Отменить бронь</button>
+                </form>
+              {% endif %}
+            </div>
+
+            {% if b.has_review %}
+              <span class="list-row-sub">Отзыв опубликован</span>
+            {% endif %}
+          </div>
+
+          {% if b.status in ('completed', 'checked_in') and not b.has_review %}
+            <form method="post" action="{{ url_for('submit_review', booking_id=b.id) }}" class="review-form">
+              <select class="select" name="rating" style="height:38px;">
+                <option value="5">Оценка 5 / 5</option>
+                <option value="4">Оценка 4 / 5</option>
+                <option value="3">Оценка 3 / 5</option>
+                <option value="2">Оценка 2 / 5</option>
+                <option value="1">Оценка 1 / 5</option>
+              </select>
+              <input class="input" name="comment" required minlength="5" placeholder="Поделитесь впечатлениями о локации и кемпинге">
+              <button type="submit" class="btn btn-secondary btn-sm" style="height:38px;">Оставить отзыв</button>
+            </form>
+          {% endif %}
+        </article>
+      {% endfor %}
+    {% else %}
+      <div class="panel" style="text-align:center;padding:48px 24px;">
+        <h2 style="margin:0 0 8px;font-weight:500;">У вас пока нет бронирований</h2>
+        <p class="section-desc" style="margin-bottom:20px;">Выберите домик или участок под палатку в каталоге.</p>
+        <a class="btn btn-primary" href="{{ url_for('catalog') }}">Открыть каталог</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
