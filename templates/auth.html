@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{% if mode == 'register' %}Регистрация{% else %}Вход{% endif %} | Сосновый берег{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="auth-wrap">
+    <h1 style="font-family:var(--font-display);font-size:28px;font-weight:500;margin:0 0 8px;">
+      {% if mode == 'register' %}Регистрация гостя{% else %}Вход в систему{% endif %}
+    </h1>
+    <p class="section-desc" style="margin-bottom:24px;font-size:14px;">
+      {% if mode == 'register' %}
+        Создайте профиль для бронирования локаций и отслеживания оплат
+      {% else %}
+        Доступ к личному кабинету гостя или панели администратора кемпинга
+      {% endif %}
+    </p>
+
+    <form method="post" style="display:flex;flex-direction:column;gap:14px;">
+      {% if mode == 'register' %}
+        <div class="field">
+          <label for="full_name">Имя и фамилия</label>
+          <input class="input" id="full_name" name="full_name" required placeholder="Иван Петров">
+        </div>
+        <div class="field">
+          <label for="phone">Телефон</label>
+          <input class="input" id="phone" name="phone" placeholder="+7 (912) 000-00-00">
+        </div>
+      {% endif %}
+
+      <div class="field">
+        <label for="email">Электронная почта</label>
+        <input class="input" id="email" type="email" name="email" required placeholder="name@example.ru">
+      </div>
+
+      <div class="field">
+        <label for="password">Пароль</label>
+        <input class="input" id="password" type="password" name="password" required minlength="4">
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-lg" style="margin-top:6px;">
+        {% if mode == 'register' %}Создать аккаунт{% else %}Войти{% endif %}
+      </button>
+    </form>
+
+    <div style="margin-top:16px;font-size:14px;color:var(--text-secondary);">
+      {% if mode == 'register' %}
+        Уже есть аккаунт? <a href="{{ url_for('login') }}" style="color:var(--accent);font-weight:500;">Войти</a>
+      {% else %}
+        Нет профиля? <a href="{{ url_for('register') }}" style="color:var(--accent);font-weight:500;">Зарегистрироваться</a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
