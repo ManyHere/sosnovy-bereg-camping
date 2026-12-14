@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block title %}Каталог локаций | Сосновый берег{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <h1 class="page-title">Домики и участки кемпинга</h1>
+    <p class="section-desc">Проверка свободных дат, отбор по природным зонам и удобствам</p>
+  </div>
+</section>
+
+<div class="container catalog-layout">
+  <aside>
+    <form class="filter-panel" method="get" action="{{ url_for('catalog') }}">
+      <input type="hidden" name="category" value="{{ selected.category }}">
+
+      <div class="filter-group">
+        <div class="filter-group-title">Даты пребывания</div>
+        <div class="field">
+          <label for="f_in">Заезд</label>
+          <input class="input" id="f_in" type="date" name="check_in" value="{{ selected.check_in }}">
+        </div>
+        <div class="field">
+          <label for="f_out">Выезд</label>
+          <input class="input" id="f_out" type="date" name="check_out" value="{{ selected.check_out }}">
+        </div>
+        {% if date_error %}
+          <div style="font-size:12px;color:var(--negative);">{{ date_error }}</div>
+        {% endif %}
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group-title">Зона и тип</div>
+        <div class="field">
+          <label for="f_zone">Природная зона</label>
+          <select class="select" id="f_zone" name="zone_id">
+            <option value="">Все зоны</option>
+            {% for z in zones %}
+              <option value="{{ z.id }}" {% if selected.zone_id == z.id %}selected{% endif %}>{{ z.name }} ({{ z.distance_to_water }} м)</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="field">
+          <label for="f_type">Тип размещения</label>
+          <select class="select" id="f_type" name="spot_type_id">
+            <option value="">Любой тип</option>
+            {% for st in spot_types %}
+              <option value="{{ st.id }}" {% if selected.spot_type_id == st.id %}selected{% endif %}>{{ st.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="field">
+          <label for="f_guests">Минимум гостей</label>
+          <input class="input" id="f_guests" type="number" name="guests" min="1" max="12" value="{{ selected.guests or '' }}" placeholder="Например, 3">
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group-title">Удобства на месте</div>
+        <div class="checkbox-list">
+          {% for am in amenities %}
+            <label class="checkbox-item">
+              <input type="checkbox" name="amenity" value="{{ am.id }}" {% if am.id in selected.amenity_ids %}checked{% endif %}>
+              <span>{{ am.name }}</span>
+            </label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;">
+        <button type="submit" class="btn btn-primary" style="flex:1;">Применить</button>
+        <a class="btn btn-secondary" href="{{ url_for('catalog') }}">Сброс</a>
+      </div>
+    </form>
+  </aside>
+
+  <div>
+    <div class="catalog-toolbar">
+      <div class="segment-tabs">
+        <a class="segment-tab {% if not selected.category %}active{% endif %}" href="{{ url_for('catalog', zone_id=selected.zone_id or '', check_in=selected.check_in, check_out=selected.check_out) }}">Все</a>
+        <a class="segment-tab {% if selected.category == 'cabin' %}active{% endif %}" href="{{ url_for('catalog', category='cabin', zone_id=selected.zone_id or '', check_in=selected.check_in, check_out=selected.check_out) }}">Домики и шатры</a>
+        <a class="segment-tab {% if selected.category == 'pitch' %}active{% endif %}" href="{{ url_for('catalog', category='pitch', zone_id=selected.zone_id or '', check_in=selected.check_in, check_out=selected.check_out) }}">Участки и автодома</a>
+      </div>
+      <div class="mono" style="font-size:13px;color:var(--text-muted);">Найдено локаций: {{ spots | length }}</div>
+    </div>
+
+    {% if spots %}
+      <div class="catalog-grid">
+        {% for s in spots %}
+          <article class="spot-card">
+            <div class="spot-media">
+              <img src="{{ url_for('static', filename=s.image_path) }}" alt="{{ s.title }}">
+            </div>
+            <div class="spot-body">
+              <div class="spot-meta-line">
+                <span>{{ s.zone_name }} · {{ s.distance_to_water }} м до воды</span>
+                {% if s.reviews_count > 0 %}
+                  <span class="mono">{{ s.avg_rating }} ({{ s.reviews_count }})</span>
+                {% endif %}
+              </div>
+              <h2 class="spot-title"><a href="{{ url_for('spot_detail', spot_id=s.id, check_in=selected.check_in, check_out=selected.check_out) }}">{{ s.title }}</a></h2>
+              <p class="spot-desc">{{ s.description }}</p>
+              <div class="spot-specs">
+                <span class="spec-item">До {{ s.capacity }} чел.</span>
+                <span class="spec-item">{{ s.area_sqm }} м²</span>
+                <span class="spec-item">{{ s.type_name }}</span>
+              </div>
+              {% if s.amenities_list %}
+                <div class="spot-amenities-line">{{ s.amenities_list }}</div>
+              {% endif %}
+              <div class="spot-footer">
+                <div class="spot-price">{{ s.price_per_night | rub }} <span>/ ночь</span></div>
+                <a class="btn btn-primary btn-sm" href="{{ url_for('spot_detail', spot_id=s.id, check_in=selected.check_in, check_out=selected.check_out) }}">Забронировать</a>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="panel" style="text-align:center;padding:48px 24px;">
+        <h3 style="margin:0 0 8px;font-weight:500;">Подходящих свободных локаций не найдено</h3>
+        <p class="section-desc" style="margin-bottom:20px;">Попробуйте изменить даты заезда или снять часть ограничений по удобствам.</p>
+        <a class="btn btn-secondary" href="{{ url_for('catalog') }}">Показать все локации</a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
