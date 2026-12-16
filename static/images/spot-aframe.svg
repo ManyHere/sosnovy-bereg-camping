@@ -64,7 +64,7 @@
   <path d="M326 84 L178 316 L192 316 L326 102 L460 316 L474 316 Z" fill="#2D5A3D" stroke="#1F1B16" stroke-width="1.8" stroke-linejoin="round"/>
   <circle cx="326" cy="96" r="4" fill="#CBB495" stroke="#1F1B16" stroke-width="1.4"/>
   <polygon points="326,126 232,278 420,278" fill="#D4E1D9" stroke="#1F1B16" stroke-width="1.8" stroke-linejoin="round"/>
-  <polygon points="326,126 286,192 366,192" fill="#EFE2C6" opacity="0.85"/>
+  <polygon points="326,126 286,192 366,192" fill="#EFE2C6" opacity="0.8"/>
   <line x1="282" y1="194" x2="370" y2="194" stroke="#1F1B16" stroke-width="3.2"/>
   <line x1="326" y1="126" x2="326" y2="154" stroke="#1F1B16" stroke-width="1.2"/>
   <circle cx="326" cy="158" r="5" fill="#E6B966" stroke="#1F1B16" stroke-width="1.2"/>
