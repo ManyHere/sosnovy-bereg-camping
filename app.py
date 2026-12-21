@@ -2,11 +2,12 @@ import os
 import sqlite3
 from datetime import date, timedelta
 from functools import wraps
-from flask import Flask, flash, g, redirect, render_template, request, session, url_for
+from flask import Flask, flash, g, jsonify, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from db.init_db import DB_PATH, get_connection, init_database
 from db import queries
+from project_api import camp_weather, load_extra
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("CAMP_SECRET_KEY", "sosnovy-bereg-local-key-2026")
@@ -124,6 +125,10 @@ def index():
         """
     ).fetchone()
 
+    weather_extra = None
+    if request.args.get("weather") == "1":
+        weather_extra = load_extra(camp_weather)
+
     return render_template(
         "index.html",
         zones=zones,
@@ -133,6 +138,7 @@ def index():
         services=services,
         reviews=reviews,
         summary=summary,
+        weather_extra=weather_extra,
     )
 
 
@@ -237,6 +243,10 @@ def spot_detail(spot_id):
         except (sqlite3.IntegrityError, ValueError) as exc:
             flash(str(exc), "error")
 
+    weather_extra = None
+    if request.args.get("weather") == "1":
+        weather_extra = load_extra(camp_weather, check_in, check_out)
+
     return render_template(
         "spot_detail.html",
         spot=detail["spot"],
@@ -247,6 +257,7 @@ def spot_detail(spot_id):
         services_list=services_list,
         check_in=check_in,
         check_out=check_out,
+        weather_extra=weather_extra,
     )
 
 
@@ -508,6 +519,64 @@ def admin_database():
         active_tab="database",
         schema_info=schema_info,
     )
+
+
+@app.route("/api/zones")
+def api_zones():
+    conn = get_db()
+    zones = [dict(z) for z in queries.get_zones_with_stats(conn)]
+    return jsonify({"count": len(zones), "zones": zones})
+
+
+@app.route("/api/spots")
+def api_spots():
+    conn = get_db()
+    category = request.args.get("category", "").strip()
+    zone_id = request.args.get("zone_id", type=int)
+    spot_type_id = request.args.get("spot_type_id", type=int)
+    guests = request.args.get("guests", type=int)
+    check_in = request.args.get("check_in", "").strip()
+    check_out = request.args.get("check_out", "").strip()
+
+    if check_in and check_out and check_out <= check_in:
+        return jsonify({"error": "Дата выезда должна быть позже даты заезда."}), 400
+
+    rows = queries.get_spots(
+        conn,
+        category=category or None,
+        zone_id=zone_id,
+        spot_type_id=spot_type_id,
+        guests=guests,
+        check_in=check_in or None,
+        check_out=check_out or None,
+    )
+    spots = [dict(s) for s in rows]
+    return jsonify({"count": len(spots), "spots": spots})
+
+
+@app.route("/api/spots/<int:spot_id>")
+def api_spot_detail(spot_id):
+    conn = get_db()
+    detail = queries.get_spot_detail(conn, spot_id)
+    if not detail:
+        return jsonify({"error": "Локация не найдена."}), 404
+    return jsonify(
+        {
+            "spot": dict(detail["spot"]),
+            "amenities": [dict(a) for a in detail["amenities"]],
+            "booked_ranges": [dict(b) for b in detail["booked_ranges"]],
+            "reviews": [dict(r) for r in detail["reviews"]],
+        }
+    )
+
+
+@app.route("/api/weather")
+def api_weather():
+    check_in = request.args.get("check_in", "").strip() or None
+    check_out = request.args.get("check_out", "").strip() or None
+    result = load_extra(camp_weather, check_in, check_out)
+    status_code = 503 if result.get("error") else 200
+    return jsonify(result), status_code
 
 
 if __name__ == "__main__":
