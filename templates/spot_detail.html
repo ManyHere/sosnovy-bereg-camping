@@ -77,6 +77,15 @@
       {% endif %}
     </div>
 
+    <div class="panel" id="camp-weather">
+      <h2 class="panel-title" style="margin-bottom:12px;">Прогноз погоды на даты</h2>
+      {% set weather_action = url_for('spot_detail', spot_id=spot.id, _anchor='camp-weather') %}
+      {% set weather_check_in = check_in %}
+      {% set weather_check_out = check_out %}
+      {% set weather_btn_label = "Проверить погоду" %}
+      {% include "_project_api.html" %}
+    </div>
+
     <div class="panel">
       <h2 class="panel-title" style="margin-bottom:14px;">Отзывы гостей ({{ reviews | length }})</h2>
       {% if reviews %}
