@@ -216,6 +216,11 @@
         </div>
         <span class="mono">4 зоны · {{ summary.available_spots }} мест</span>
       </div>
+      <div id="camp-weather">
+        {% set weather_action = url_for('index', _anchor='camp-weather') %}
+        {% set weather_btn_label = "Погода в кемпинге" %}
+        {% include "_project_api.html" %}
+      </div>
     </div>
   </div>
 </section>
