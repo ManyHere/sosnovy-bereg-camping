@@ -4,23 +4,31 @@ from datetime import date, timedelta
 from werkzeug.security import generate_password_hash
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DB_PATH = os.path.join(BASE_DIR, "camp.db")
+DEFAULT_DB_PATH = os.path.join(BASE_DIR, "camp.db")
+DB_PATH = os.environ.get("CAMP_DB_PATH") or DEFAULT_DB_PATH
 SCHEMA_PATH = os.path.join(BASE_DIR, "schema.sql")
 
 
-def get_connection(db_path=DB_PATH):
-    conn = sqlite3.connect(db_path)
+def resolve_db_path(db_path=None):
+    if db_path:
+        return db_path
+    return os.environ.get("CAMP_DB_PATH") or DB_PATH
+
+
+def get_connection(db_path=None):
+    conn = sqlite3.connect(resolve_db_path(db_path))
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON;")
     return conn
 
 
-def init_database(reset=False, db_path=DB_PATH):
-    if reset and os.path.exists(db_path):
-        os.remove(db_path)
+def init_database(reset=False, db_path=None):
+    target_path = resolve_db_path(db_path)
+    if reset and os.path.exists(target_path):
+        os.remove(target_path)
 
-    is_new = not os.path.exists(db_path)
-    conn = get_connection(db_path)
+    is_new = not os.path.exists(target_path)
+    conn = get_connection(target_path)
     try:
         with open(SCHEMA_PATH, "r", encoding="utf-8") as f:
             conn.executescript(f.read())
@@ -241,5 +249,6 @@ def seed_data(conn):
 
 
 if __name__ == "__main__":
-    init_database(reset=True)
-    print(f"База данных инициализирована: {DB_PATH}")
+    target = resolve_db_path()
+    init_database(reset=True, db_path=target)
+    print(f"База данных инициализирована: {target}")

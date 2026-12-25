@@ -1,6 +1,38 @@
 from datetime import date
 
 
+def validate_date_range(check_in, check_out):
+    raw_in = (check_in or "").strip()
+    raw_out = (check_out or "").strip()
+    if not raw_in and not raw_out:
+        return None, None
+    if not raw_in or not raw_out:
+        raise ValueError("Укажите обе даты: заезд и выезд.")
+    try:
+        d_in = date.fromisoformat(raw_in)
+        d_out = date.fromisoformat(raw_out)
+    except ValueError:
+        raise ValueError("Некорректный формат дат. Используйте ГГГГ-ММ-ДД.")
+    if d_out <= d_in:
+        raise ValueError("Дата выезда должна быть позже даты заезда.")
+    return d_in.isoformat(), d_out.isoformat()
+
+
+def format_db_error(exc):
+    text = str(exc)
+    if "UNIQUE constraint failed: users.email" in text:
+        return "Пользователь с таким email уже зарегистрирован."
+    if "UNIQUE constraint failed: spots.code" in text:
+        return "Локация с таким кодом уже существует."
+    if "UNIQUE constraint failed: reviews.booking_id" in text:
+        return "Отзыв по этому бронированию уже оставлен."
+    if "CHECK constraint failed" in text or "NOT NULL constraint failed" in text:
+        return "Проверьте корректность введённых данных."
+    if "FOREIGN KEY constraint failed" in text:
+        return "Выбрана несуществующая связанная запись."
+    return text
+
+
 def get_zones_with_stats(conn):
     return conn.execute(
         """
@@ -69,7 +101,16 @@ def get_spots(
         params.extend(amenity_ids)
         params.append(len(amenity_ids))
 
-    if check_in and check_out and check_out > check_in:
+    valid_in, valid_out = None, None
+    if check_in and check_out:
+        try:
+            valid_in, valid_out = validate_date_range(check_in, check_out)
+        except ValueError:
+            valid_in, valid_out = None, None
+
+    if valid_in and valid_out:
+        # Исключаем локации с пересечением по полуинтервалу [check_in, check_out):
+        # заезд в день выезда предыдущего гостя считается свободным.
         sql.append(
             """
             AND NOT EXISTS (
@@ -82,7 +123,7 @@ def get_spots(
             )
             """
         )
-        params.extend([check_in, check_out])
+        params.extend([valid_in, valid_out])
 
     sql.append("ORDER BY type_category ASC, price_per_night ASC")
     return conn.execute("\n".join(sql), params).fetchall()
@@ -136,7 +177,16 @@ def get_spot_detail(conn, spot_id):
 
 
 def get_equipment_with_availability(conn, check_in=None, check_out=None):
-    if check_in and check_out and check_out > check_in:
+    # Свободный остаток на выбранные даты = общий склад минус суммарное количество
+    # по всем неотменённым броням, пересекающимся с интервалом [check_in, check_out).
+    valid_in, valid_out = None, None
+    if check_in and check_out:
+        try:
+            valid_in, valid_out = validate_date_range(check_in, check_out)
+        except ValueError:
+            valid_in, valid_out = None, None
+
+    if valid_in and valid_out:
         return conn.execute(
             """
             SELECT
@@ -153,7 +203,7 @@ def get_equipment_with_availability(conn, check_in=None, check_out=None):
             FROM equipment e
             ORDER BY e.category, e.name
             """,
-            (check_in, check_out),
+            (valid_in, valid_out),
         ).fetchall()
 
     today = date.today().isoformat()
@@ -207,13 +257,10 @@ def create_booking(
     equipment_items,
     service_items,
 ):
-    nights_row = conn.execute(
-        "SELECT CAST(julianday(?) - julianday(?) AS INTEGER) AS nights",
-        (check_out, check_in),
-    ).fetchone()
-    nights = nights_row["nights"] if nights_row and nights_row["nights"] else 0
-    if nights <= 0:
-        raise ValueError("Дата выезда должна быть позже даты заезда.")
+    valid_in, valid_out = validate_date_range(check_in, check_out)
+    if not valid_in or not valid_out:
+        raise ValueError("Укажите даты заезда и выезда.")
+    nights = (date.fromisoformat(valid_out) - date.fromisoformat(valid_in)).days
 
     try:
         cur = conn.execute(
@@ -221,10 +268,12 @@ def create_booking(
             INSERT INTO bookings (user_id, spot_id, check_in, check_out, guests_count, status, notes)
             VALUES (?, ?, ?, ?, ?, 'pending', ?)
             """,
-            (user_id, spot_id, check_in, check_out, guests_count, notes.strip()),
+            (user_id, spot_id, valid_in, valid_out, guests_count, notes.strip()),
         )
         booking_id = cur.lastrowid
 
+        # Повторная проверка остатков внутри транзакции исключает саму создаваемую
+        # бронь (b.id != ?), чтобы при нехватке склада откатить всю заявку целиком.
         for eq_id, qty in equipment_items:
             if qty <= 0:
                 continue
@@ -246,7 +295,7 @@ def create_booking(
                 FROM equipment e
                 WHERE e.id = ?
                 """,
-                (booking_id, check_in, check_out, eq_id),
+                (booking_id, valid_in, valid_out, eq_id),
             ).fetchone()
             if not eq:
                 raise ValueError("Выбранное снаряжение не найдено.")

@@ -131,6 +131,9 @@ CREATE INDEX IF NOT EXISTS idx_bookings_status  ON bookings(status);
 CREATE INDEX IF NOT EXISTS idx_payments_booking ON payments(booking_id);
 CREATE INDEX IF NOT EXISTS idx_reviews_spot     ON reviews(spot_id);
 
+-- Проверка перед вставкой/обновлением брони: статус локации, вместимость
+-- и пересечение полуинтервалов [check_in, check_out). Строгие неравенства
+-- позволяют новому гостю заехать в день выезда предыдущего.
 CREATE TRIGGER IF NOT EXISTS trg_bookings_no_overlap_insert
 BEFORE INSERT ON bookings
 WHEN NEW.status != 'cancelled'
@@ -176,6 +179,8 @@ BEGIN
     END;
 END;
 
+-- Автоматический пересчёт итоговой стоимости брони (проживание + прокат + услуги)
+-- на уровне БД по зафиксированным в строках ценам price_snapshot.
 CREATE TRIGGER IF NOT EXISTS trg_bookings_recalc_insert
 AFTER INSERT ON bookings
 BEGIN
@@ -202,6 +207,7 @@ BEGIN
     WHERE id = NEW.id;
 END;
 
+-- Пересчёт итоговой суммы брони при добавлении или удалении позиций проката и услуг.
 CREATE TRIGGER IF NOT EXISTS trg_be_recalc_insert
 AFTER INSERT ON booking_equipment
 BEGIN

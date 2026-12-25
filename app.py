@@ -1,23 +1,29 @@
 import os
+import secrets
 import sqlite3
 from datetime import date, timedelta
 from functools import wraps
 from flask import Flask, flash, g, jsonify, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
 
-from db.init_db import DB_PATH, get_connection, init_database
+from db.init_db import get_connection, init_database, resolve_db_path
 from db import queries
 from project_api import get_camp_weather
 
 app = Flask(__name__)
-app.secret_key = os.environ.get("CAMP_SECRET_KEY", "sosnovy-bereg-local-key-2026")
+app.config["SECRET_KEY"] = (
+    os.environ.get("FLASK_SECRET_KEY")
+    or os.environ.get("CAMP_SECRET_KEY")
+    or secrets.token_hex(32)
+)
+app.config["DATABASE"] = resolve_db_path()
 
-init_database(reset=False)
+init_database(reset=False, db_path=app.config["DATABASE"])
 
 
 def get_db():
     if "db" not in g:
-        g.db = get_connection(DB_PATH)
+        g.db = get_connection(app.config["DATABASE"])
     return g.db
 
 
@@ -154,8 +160,11 @@ def catalog():
     amenity_ids = [int(a) for a in request.args.getlist("amenity") if a.isdigit()]
 
     date_error = None
-    if check_in and check_out and check_out <= check_in:
-        date_error = "Дата выезда должна быть позже даты заезда."
+    try:
+        valid_in, valid_out = queries.validate_date_range(check_in, check_out)
+        check_in, check_out = valid_in or "", valid_out or ""
+    except ValueError as exc:
+        date_error = str(exc)
         check_in, check_out = "", ""
 
     spots = queries.get_spots(
@@ -196,12 +205,23 @@ def spot_detail(spot_id):
         flash("Локация не найдена.", "error")
         return redirect(url_for("catalog"))
 
-    check_in = request.values.get("check_in", "").strip()
-    check_out = request.values.get("check_out", "").strip()
-    if not check_in or not check_out:
-        today = date.today()
-        check_in = (today + timedelta(days=2)).isoformat()
-        check_out = (today + timedelta(days=5)).isoformat()
+    today = date.today()
+    default_in = (today + timedelta(days=2)).isoformat()
+    default_out = (today + timedelta(days=5)).isoformat()
+    raw_in = request.values.get("check_in", "").strip()
+    raw_out = request.values.get("check_out", "").strip()
+
+    if not raw_in and not raw_out:
+        check_in, check_out = default_in, default_out
+    else:
+        try:
+            check_in, check_out = queries.validate_date_range(raw_in, raw_out)
+        except ValueError as exc:
+            if request.method == "GET":
+                flash(str(exc), "error")
+                check_in, check_out = default_in, default_out
+            else:
+                check_in, check_out = raw_in, raw_out
 
     equipment_list = queries.get_equipment_with_availability(conn, check_in, check_out)
     services_list = queries.get_services(conn)
@@ -241,7 +261,7 @@ def spot_detail(spot_id):
             flash(f"Бронирование №{booking_id} создано. Итоговая сумма рассчитана базой данных.", "success")
             return redirect(url_for("cabinet"))
         except (sqlite3.IntegrityError, ValueError) as exc:
-            flash(str(exc), "error")
+            flash(queries.format_db_error(exc), "error")
 
     weather_extra = None
     if request.args.get("weather") == "1":
@@ -296,8 +316,8 @@ def register():
                 session["user_id"] = cur.lastrowid
                 flash("Аккаунт создан. Теперь можно оформлять бронирования.", "success")
                 return redirect(url_for("cabinet"))
-            except sqlite3.IntegrityError:
-                flash("Пользователь с таким email уже зарегистрирован.", "error")
+            except sqlite3.IntegrityError as exc:
+                flash(queries.format_db_error(exc), "error")
     return render_template("auth.html", mode="register")
 
 
@@ -413,7 +433,7 @@ def admin_booking_status(booking_id):
         conn.commit()
         flash(f"Статус бронирования №{booking_id} обновлён.", "success")
     except sqlite3.IntegrityError as exc:
-        flash(str(exc), "error")
+        flash(queries.format_db_error(exc), "error")
     return redirect(url_for("admin_dashboard"))
 
 
@@ -459,7 +479,7 @@ def admin_spots():
                 flash(f"Локация {code} добавлена в базу данных.", "success")
             except sqlite3.IntegrityError as exc:
                 conn.rollback()
-                flash(f"Ошибка при добавлении локации: {exc}", "error")
+                flash(queries.format_db_error(exc), "error")
         return redirect(url_for("admin_spots"))
 
     spots = queries.get_spots(conn, include_maintenance=True)
@@ -538,8 +558,10 @@ def api_spots():
     check_in = request.args.get("check_in", "").strip()
     check_out = request.args.get("check_out", "").strip()
 
-    if check_in and check_out and check_out <= check_in:
-        return jsonify({"error": "Дата выезда должна быть позже даты заезда."}), 400
+    try:
+        valid_in, valid_out = queries.validate_date_range(check_in, check_out)
+    except ValueError as exc:
+        return jsonify({"error": str(exc)}), 400
 
     rows = queries.get_spots(
         conn,
@@ -547,8 +569,8 @@ def api_spots():
         zone_id=zone_id,
         spot_type_id=spot_type_id,
         guests=guests,
-        check_in=check_in or None,
-        check_out=check_out or None,
+        check_in=valid_in,
+        check_out=valid_out,
     )
     spots = [dict(s) for s in rows]
     return jsonify({"count": len(spots), "spots": spots})
@@ -580,4 +602,7 @@ def api_weather():
 
 
 if __name__ == "__main__":
-    app.run(debug=True, host="127.0.0.1", port=5000)
+    host = os.environ.get("FLASK_HOST", "127.0.0.1")
+    port = int(os.environ.get("FLASK_PORT", "5000"))
+    debug = os.environ.get("FLASK_DEBUG", "0") == "1"
+    app.run(debug=debug, host=host, port=port)
