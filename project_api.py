@@ -4,8 +4,10 @@ import requests
 
 API_URL = "https://api.open-meteo.com/v1/forecast"
 SOURCE_URL = "https://open-meteo.com/"
-CAMP_LAT = 56.128
-CAMP_LON = 40.406
+
+CAMP_LAT = float(os.getenv("CAMP_LAT", "56.128"))
+CAMP_LON = float(os.getenv("CAMP_LON", "40.406"))
+REQUEST_TIMEOUT = float(os.getenv("OPEN_METEO_TIMEOUT", "4"))
 
 WEATHER_CODES = {
     0: "Ясно",
@@ -33,25 +35,13 @@ WEATHER_CODES = {
 }
 
 
-def get_mode():
-    return os.getenv("API_MODE", "live").strip().lower()
-
-
-def get_json(url, params, sample):
-    mode = get_mode()
-    if mode == "demo":
-        return sample
-    if mode == "offline":
-        raise requests.Timeout()
-    if mode != "live":
-        raise ValueError("Проверьте API_MODE")
-
+def fetch_forecast_json(params):
     headers = {"User-Agent": os.getenv("CAMP_USER_AGENT", "SosnovyBeregCamping/1.0")}
-    result = requests.get(url, params=params, headers=headers, timeout=4)
-    result.raise_for_status()
-    data = result.json()
-    if not isinstance(data, dict) or "error" in data:
-        raise ValueError("Некорректный ответ API")
+    response = requests.get(API_URL, params=params, headers=headers, timeout=REQUEST_TIMEOUT)
+    response.raise_for_status()
+    data = response.json()
+    if not isinstance(data, dict) or data.get("error"):
+        raise ValueError("Некорректный ответ сервиса погоды")
     return data
 
 
@@ -64,6 +54,7 @@ def _weather_label(code):
 
 
 def _build_date_params(check_in, check_out):
+    # Open-Meteo бесплатно отдаёт прогноз только на 14 дней вперёд.
     if check_in and check_out:
         try:
             d_in = date.fromisoformat(str(check_in).strip())
@@ -84,11 +75,6 @@ def _build_date_params(check_in, check_out):
 
 
 def camp_weather(check_in=None, check_out=None):
-    today = date.today()
-    d0 = today.isoformat()
-    d1 = (today + timedelta(days=1)).isoformat()
-    d2 = (today + timedelta(days=2)).isoformat()
-
     params = {
         "latitude": CAMP_LAT,
         "longitude": CAMP_LON,
@@ -99,23 +85,7 @@ def camp_weather(check_in=None, check_out=None):
     }
     params.update(_build_date_params(check_in, check_out))
 
-    sample = {
-        "current": {
-            "temperature_2m": 18.4,
-            "wind_speed_10m": 2.6,
-            "weather_code": 1,
-        },
-        "daily": {
-            "time": [d0, d1, d2],
-            "weather_code": [1, 2, 61],
-            "temperature_2m_min": [11.0, 10.5, 9.8],
-            "temperature_2m_max": [19.2, 20.4, 16.5],
-            "precipitation_sum": [0.0, 0.2, 2.4],
-            "wind_speed_10m_max": [2.8, 3.3, 4.0],
-        },
-    }
-
-    data = get_json(API_URL, params, sample)
+    data = fetch_forecast_json(params)
     current_raw = data.get("current", {})
     daily_raw = data.get("daily", {})
     if not isinstance(current_raw, dict) or not isinstance(daily_raw, dict):
@@ -132,8 +102,7 @@ def camp_weather(check_in=None, check_out=None):
         raise ValueError("Пустой прогноз")
 
     days = []
-    limit = min(len(times), 5)
-    for i in range(limit):
+    for i in range(min(len(times), 5)):
         t_min = t_mins[i] if i < len(t_mins) and t_mins[i] is not None else 0
         t_max = t_maxs[i] if i < len(t_maxs) and t_maxs[i] is not None else 0
         precip = precips[i] if i < len(precips) and precips[i] is not None else 0
@@ -158,7 +127,7 @@ def camp_weather(check_in=None, check_out=None):
         "wind": round(float(cur_wind), 1) if cur_wind is not None else days[0]["wind"],
         "condition": cur_cond,
     }
-    summary_text = f"{current['condition']}, {current['temperature']} C, ветер {current['wind']} м/с"
+    summary_text = f"{current['condition']}, {current['temperature']} °C, ветер {current['wind']} м/с"
 
     payload = {
         "current": current,
@@ -168,21 +137,26 @@ def camp_weather(check_in=None, check_out=None):
     return payload, "Open-Meteo", SOURCE_URL
 
 
-def load_extra(provider, *args):
-    mode = get_mode()
+def get_camp_weather(check_in=None, check_out=None):
     try:
-        data, source, url = provider(*args)
+        data, source, url = camp_weather(check_in, check_out)
         return {
             "data": data,
             "source": source,
             "url": url,
-            "demo": mode == "demo",
             "error": None,
         }
     except requests.Timeout:
-        message = "Время ожидания истекло. Повторите позже."
-    except (KeyError, ValueError, TypeError, AttributeError):
-        message = "Данные о погоде недоступны."
-    except requests.RequestException:
+        message = "Время ожидания ответа от сервиса погоды истекло. Повторите позже."
+    except requests.ConnectionError:
         message = "Нет связи с внешним сервисом погоды."
-    return {"error": message}
+    except requests.RequestException:
+        message = "Сервис погоды временно недоступен."
+    except (KeyError, ValueError, TypeError, AttributeError):
+        message = "Не удалось обработать данные о погоде."
+    return {
+        "data": None,
+        "source": "Open-Meteo",
+        "url": SOURCE_URL,
+        "error": message,
+    }
