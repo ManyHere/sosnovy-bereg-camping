@@ -14,21 +14,14 @@
 
   {% if weather_extra %}
     <div class="weather-api-result">
-      {% if weather_extra.error %}
-        <p class="weather-api-error" role="alert">{{ weather_extra.error }}</p>
+      {% if weather_extra.error or not weather_extra.data %}
+        <p class="weather-api-error" role="alert">{{ weather_extra.error or "Данные о погоде недоступны." }}</p>
       {% else %}
         <div class="weather-api-head">
-          <div>
-            {% if weather_extra.demo %}
-              <span class="weather-api-demo">Учебный пример</span>
-            {% endif %}
-            <div class="weather-api-current">
-              Сейчас на территории: <strong>{{ weather_extra.data.current.temperature }} °C</strong> · {{ weather_extra.data.current.condition }} · ветер {{ weather_extra.data.current.wind }} м/с
-            </div>
+          <div class="weather-api-current">
+            Сейчас на территории: <strong>{{ weather_extra.data.current.temperature }} °C</strong> · {{ weather_extra.data.current.condition }} · ветер {{ weather_extra.data.current.wind }} м/с
           </div>
-          {% if not weather_extra.demo %}
-            <a class="weather-api-source" href="{{ weather_extra.url }}" target="_blank" rel="noopener noreferrer">Источник: {{ weather_extra.source }}</a>
-          {% endif %}
+          <a class="weather-api-source" href="{{ weather_extra.url }}" target="_blank" rel="noopener noreferrer">Источник: {{ weather_extra.source }}</a>
         </div>
 
         <div class="weather-api-days">
