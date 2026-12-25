@@ -1656,17 +1656,6 @@ textarea:focus-visible {
   margin-bottom: 10px;
 }
 
-.weather-api-demo {
-  display: inline-block;
-  margin-bottom: 6px;
-  padding: 2px 8px;
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--accent);
-  background-color: var(--accent-soft);
-  border-radius: var(--radius-sm);
-}
-
 .weather-api-current {
   font-size: 13.5px;
   color: var(--text-primary);
