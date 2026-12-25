@@ -90,3 +90,27 @@ def test_internal_json_api(client):
     assert r_one.get_json()["spot"]["id"] == 1
 
     assert client.get("/api/spots/9999").status_code == 404
+
+
+def test_spot_images_exist_and_serve(client, db_conn):
+    resp = client.get("/api/spots")
+    assert resp.status_code == 200
+    assert len(resp.get_json()["spots"]) == 10
+
+    spot_paths = [
+        row["image_path"]
+        for row in db_conn.execute("SELECT image_path FROM spots").fetchall()
+    ]
+    type_paths = [
+        row["image_path"]
+        for row in db_conn.execute("SELECT image_path FROM spot_types").fetchall()
+    ]
+    assert len(spot_paths) == 11
+    assert len(type_paths) == 4
+
+    for image_path in set(spot_paths + type_paths):
+        assert image_path.endswith(".jpg")
+        assert not image_path.endswith(".svg")
+        img_resp = client.get(f"/static/{image_path}")
+        assert img_resp.status_code == 200
+        assert len(img_resp.data) > 0
