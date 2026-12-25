@@ -7,7 +7,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 from db.init_db import DB_PATH, get_connection, init_database
 from db import queries
-from project_api import camp_weather, load_extra
+from project_api import get_camp_weather
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("CAMP_SECRET_KEY", "sosnovy-bereg-local-key-2026")
@@ -127,7 +127,7 @@ def index():
 
     weather_extra = None
     if request.args.get("weather") == "1":
-        weather_extra = load_extra(camp_weather)
+        weather_extra = get_camp_weather()
 
     return render_template(
         "index.html",
@@ -245,7 +245,7 @@ def spot_detail(spot_id):
 
     weather_extra = None
     if request.args.get("weather") == "1":
-        weather_extra = load_extra(camp_weather, check_in, check_out)
+        weather_extra = get_camp_weather(check_in, check_out)
 
     return render_template(
         "spot_detail.html",
@@ -574,7 +574,7 @@ def api_spot_detail(spot_id):
 def api_weather():
     check_in = request.args.get("check_in", "").strip() or None
     check_out = request.args.get("check_out", "").strip() or None
-    result = load_extra(camp_weather, check_in, check_out)
+    result = get_camp_weather(check_in, check_out)
     status_code = 503 if result.get("error") else 200
     return jsonify(result), status_code
 
